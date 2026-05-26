@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis-py-test-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+redis-py-test-app = "cli:cli"
+
+[tool.setuptools]
+py-modules = [
+    "cli",
+    "config",
+    "logger",
+    "main",
+    "metrics",
+    "redis_client",
+    "test_runner",
+    "workloads",
+]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
